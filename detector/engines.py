@@ -21,7 +21,7 @@ import torch
 import torch.nn as nn
 from transformers import AutoConfig, AutoModel, AutoModelForCausalLM, AutoModelForSequenceClassification, AutoTokenizer, PreTrainedModel
 
-torch.set_num_threads(min(8, os.cpu_count() or 4))
+torch.set_num_threads(max(1, min(int(os.environ.get("AI_CPU_THREADS", "8")), os.cpu_count() or 4)))
 
 
 class MeanPoolHead(PreTrainedModel):
